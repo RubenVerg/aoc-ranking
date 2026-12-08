@@ -15,7 +15,6 @@ const SCALES = {};
 var DIMMED_OPACITY = 0.2;
 var HIGHLIGHT_OPACITY = 1.0;
 
-const DAY_COUNT = 25;
 const ROW_HEIGHT = 35;
 
 const SortModes = {
@@ -47,9 +46,9 @@ export function visualize(data, mode = SortModes.TOTAL_RANK) {
 
     addSorters(vis, data, mode);
 
-    addDayTickLines(vis, DAY_COUNT);
+    addDayTickLines(vis, data.num_days);
 
-    addLabels(vis, DAY_COUNT, SCALES.y.range()[0] - PADDING.bottom, "0.0em");
+    addLabels(vis, data.num_days, SCALES.y.range()[0] - PADDING.bottom, "0.0em");
 
     addRankingLines(vis, data, mode);
 
@@ -66,7 +65,7 @@ export function visualize(data, mode = SortModes.TOTAL_RANK) {
         vis,
         data,
         "right",
-        SCALES.x(DAY_COUNT - 1) + PADDING.left,
+        SCALES.x(data.num_days - 1) + PADDING.left,
         "start"
     ).attr("y", function (d, i) {
         if (mode === SortModes.DAY_RANK) {
@@ -109,7 +108,7 @@ function configureScales(data, height) {
         }, 0);
     SCALES.x = d3
         .scaleLinear()
-        .domain([0, DAY_COUNT - 1])
+        .domain([0, data.num_days - 1])
         .range([labelWidth, WIDTH - labelWidth]);
 
     SCALES.y = d3

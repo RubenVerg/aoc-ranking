@@ -155,7 +155,7 @@ export function calculateRanking(data) {
     ranking = Object.values(ranking);
 
     // finally get ranks and total_ranks for all days
-    for (let d = 0; d < 25; d++) {
+    for (let d = 0; d < (data.num_days || 25); d++) {
         let date = Date.UTC(data.event, 11, d + 1, 5);
         if (d === 0 || d < max_days || date < new Date().getTime()) {
             ranking.sort(compareRankingByDay(d));
@@ -169,5 +169,5 @@ export function calculateRanking(data) {
         }
     }
 
-    return { ranking: ranking };
+    return { ranking: ranking, num_days: data.num_days || 25 };
 }
